@@ -20,29 +20,31 @@ static const int showtab			           = showtab_auto;        /* Default tab bar 
 static const int toptab				           = 1;                   /* 0 means bottom tab bar */
 
 static const char default_font[]    = "FontAwesomeNerdFont-12";
-static const char *fonts[]          = { default_font, "Symbols Nerd Font:size=12", "monospace:size=12" };
+static const char *fonts[]          = { default_font, "Symbols Nerd Font Mono:size=14", "monospace:size=12" };
 #define					  dmenufont           default_font
 
-static const char col_gray1[]       = "#222222";
-static const char col_gray2[]       = "#9899a0";
-static const char col_gray3[]       = "#586e75";
-static const char col_gray4[]       = "#E5E9F0";
-static const char col_cyan[]        = "#002b36";
-#define						col_dmenu_sf        col_gray4
-#define						col_dmenu_sb			  col_gray3
-#define						col_dmenu_nf			  col_gray2
-#define						col_dmenu_nb			  col_cyan 
+/* onedark, from chadwm (themes/onedark.h and scripts/bar_themes/onedark);
+ * the statusbar scripts in mydotfiles/bin/sb-theme-and-helpers use the same colors */
+static const char col_black[]       = "#1e222a";
+static const char col_white[]       = "#abb2bf";
+static const char col_blue[]        = "#7aa2f7";
+static const char col_grey[]        = "#282c34";
+static const char col_term_black[]  = "#090E13"; /* terminal and zellij bar background (kanso-zen) */
+#define						col_dmenu_sf        col_black
+#define						col_dmenu_sb			  col_blue
+#define						col_dmenu_nf			  col_white
+#define						col_dmenu_nb			  col_black
 static const char *colors[][3]      = {
 	/*                   fg         bg          border   */
-	[SchemeNorm    ] = { col_gray3, col_cyan  , col_gray1  },
-	[SchemeSel     ] = { col_gray4, col_gray3 , col_gray1  },
-	[SchemeStatus  ] = { col_gray4, col_gray1 , "#000000"  }, // Statusbar right {text,background,not used but cannot be empty}
-  [SchemeTagsSel ] = { col_gray4, col_gray3 , "#000000"  }, // Tagbar left selected {text,background,not used but cannot be empty}
-  [SchemeTagsNorm] = { col_gray4, col_cyan  , "#000000"  }, // Tagbar left unselected {text,background,not used but cannot be empty}
-  [SchemeTabsSel ] = { col_gray4, col_gray3 , "#000000"  }, // Tagbar left selected {text,background,not used but cannot be empty}
-  [SchemeTabsNorm] = { col_gray4, col_cyan  , "#000000"  }, // Tagbar left unselected {text,background,not used but cannot be empty}
-  [SchemeInfoSel ] = { col_gray4, col_gray1 , "#000000"  }, // infobar middle  selected {text,background,not used but cannot be empty}
-  [SchemeInfoNorm] = { col_gray4, col_gray1 , "#000000"  }, // infobar middle  unselected {text,background,not used but cannot be empty}
+	[SchemeNorm    ] = { col_white, col_black , col_black  },
+	[SchemeSel     ] = { col_black, col_blue  , col_black  },
+	[SchemeStatus  ] = { col_white, col_black , "#000000"  }, // Statusbar right {text,background,not used but cannot be empty}
+  [SchemeTagsSel ] = { col_black, col_blue  , "#000000"  }, // Tagbar left selected {text,background,not used but cannot be empty}
+  [SchemeTagsNorm] = { col_white, col_black , "#000000"  }, // Tagbar left unselected {text,background,not used but cannot be empty}
+  [SchemeTabsSel ] = { col_white, col_grey  , "#000000"  }, // Tagbar left selected {text,background,not used but cannot be empty}
+  [SchemeTabsNorm] = { col_white, col_term_black, "#000000"  }, // Tagbar left unselected {text,background,not used but cannot be empty}
+  [SchemeInfoSel ] = { col_white, col_black , "#000000"  }, // infobar middle  selected {text,background,not used but cannot be empty}
+  [SchemeInfoNorm] = { col_white, col_black , "#000000"  }, // infobar middle  unselected {text,background,not used but cannot be empty}
 };
 
 /* tagging */
