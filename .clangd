@@ -1,0 +1,6 @@
+# config.h is not a standalone header: dwm.c includes it after defining the
+# types it uses (Rule, Key, SchemeNorm, ...). Parse it with dwm.c in front.
+If:
+  PathMatch: config\.h
+CompileFlags:
+  Add: [-include, dwm.c]
