@@ -23,6 +23,7 @@ static const int toptab				           = 1;                   /* 0 means bottom t
 
 static const char default_font[]    = "FontAwesomeNerdFont-12";
 static const char *fonts[]          = { default_font, "Symbols Nerd Font Mono:size=14", "monospace:size=12" };
+static const char *boldfonts[]      = { "FontAwesomeNerdFont-12:bold", "Symbols Nerd Font Mono:size=14", "monospace:size=12:bold" }; /* ^B^ in the status */
 #define					  dmenufont           default_font
 
 /* onedark, from chadwm (themes/onedark.h and scripts/bar_themes/onedark);

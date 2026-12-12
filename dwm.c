@@ -321,6 +321,7 @@ static Cur *cursor[CurLast];
 static Clr **scheme;
 static Display *dpy;
 static Drw *drw;
+static Fnt *normalfontset, *boldfontset; /* status text: ^B^ switches to bold, ^d^ back */
 static Monitor *mons, *selmon;
 static Window root, wmcheckwin;
 
@@ -536,11 +537,16 @@ buttonpress(XEvent *e)
 					*s = '^';
 					if (*(++s) == 'f')
 						x += atoi(++s);
+					else if (*s == 'B')
+						drw_setfontset(drw, boldfontset);
+					else if (*s == 'd')
+						drw_setfontset(drw, normalfontset);
 					while (*(s++) != '^');
 					text = s;
 					s--;
 				}
 			}
+			drw_setfontset(drw, normalfontset);
 		} else
 			click = ClkWinTitle;
 	}
@@ -612,6 +618,8 @@ cleanup(void)
 		drw_scm_free(drw, scheme[i], 3);
 	free(scheme);
 	XDestroyWindow(dpy, wmcheckwin);
+	if (boldfontset != normalfontset)
+		drw_fontset_free(boldfontset);
 	drw_free(drw);
 	XSync(dpy, False);
 	XSetInputFocus(dpy, PointerRoot, RevertToPointerRoot, CurrentTime);
@@ -910,6 +918,10 @@ drawstatusbar(Monitor *m, int bh, char* stext, int stw) {
 				text[i] = '^';
 				if (text[++i] == 'f')
 					w += atoi(text + ++i);
+				else if (text[i] == 'B')
+					drw_setfontset(drw, boldfontset);
+				else if (text[i] == 'd')
+					drw_setfontset(drw, normalfontset);
 			} else {
 				isCode = 0;
 				text = text + i + 1;
@@ -921,6 +933,7 @@ drawstatusbar(Monitor *m, int bh, char* stext, int stw) {
 		w += TEXTW(text) - lrpad;
 	else
 		isCode = 0;
+	drw_setfontset(drw, normalfontset);
 	text = p;
 
 	w += 2; /* 1px padding on both sides */
@@ -963,6 +976,9 @@ drawstatusbar(Monitor *m, int bh, char* stext, int stw) {
 				} else if (text[i] == 'd') {
 					drw->scheme[ColFg] = scheme[SchemeStatus][ColFg];
 					drw->scheme[ColBg] = scheme[SchemeStatus][ColBg];
+					drw_setfontset(drw, normalfontset);
+				} else if (text[i] == 'B') {
+					drw_setfontset(drw, boldfontset);
 				} else if (text[i] == 'r') {
 					int rx = atoi(text + ++i);
 					while (text[++i] != ',');
@@ -990,6 +1006,7 @@ drawstatusbar(Monitor *m, int bh, char* stext, int stw) {
 	}
 
 	drw_setscheme(drw, scheme[SchemeStatus]);
+	drw_setfontset(drw, normalfontset);
 	free(p);
 
 	return ret;
@@ -2075,8 +2092,13 @@ setup(void)
 	sh = DisplayHeight(dpy, screen);
 	root = RootWindow(dpy, screen);
 	drw = drw_create(dpy, screen, root, sw, sh);
-	if (!drw_fontset_create(drw, fonts, LENGTH(fonts)))
+	if (!(normalfontset = drw_fontset_create(drw, fonts, LENGTH(fonts))))
 		die("no fonts could be loaded.");
+	if (!(boldfontset = drw_fontset_create(drw, boldfonts, LENGTH(boldfonts)))) {
+		fprintf(stderr, "dwm: no bold fonts could be loaded, ^B^ in the status is drawn normal\n");
+		boldfontset = normalfontset;
+	}
+	drw_setfontset(drw, normalfontset);
 	lrpad = drw->fonts->h;
 	th = drw->fonts->h + 2;
 	bh = th + vertpadbar;
