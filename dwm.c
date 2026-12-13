@@ -102,7 +102,7 @@ enum {
 	NetWMWindowTypeDialog,
 	NetClientList,
 	NetLast
-};                                                            /* EWMH atoms */
+}; /* EWMH atoms */
 enum { Manager, Xembed, XembedInfo, XLast };                  /* Xembed atoms */
 enum { WMProtocols, WMDelete, WMState, WMTakeFocus, WMLast }; /* default atoms */
 enum {

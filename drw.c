@@ -13,6 +13,7 @@
 static int
 utf8decode(const char *s_in, long *u, int *err)
 {
+	/* clang-format off */
 	static const unsigned char lens[] = {
 		/* 0XXXX */ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 		/* 10XXX */ 0, 0, 0, 0, 0, 0, 0, 0, /* invalid */
@@ -21,6 +22,7 @@ utf8decode(const char *s_in, long *u, int *err)
 		/* 11110 */ 4,
 		/* 11111 */ 0, /* invalid */
 	};
+	/* clang-format on */
 	static const unsigned char leading_mask[] = { 0x7F, 0x1F, 0x0F, 0x07 };
 	static const unsigned int overlong[] = { 0x0, 0x80, 0x0800, 0x10000 };
 
