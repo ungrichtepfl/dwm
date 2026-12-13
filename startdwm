@@ -1,5 +1,9 @@
 #!/bin/sh
 
+# Compositor (rounded corners, transparency). Start before the GTK applets:
+# GTK draws menus with round corners only when a compositor is running.
+picom --daemon --log-level=warn --log-file "$HOME"/.cache/picom.log
+
 # Network Manager
 nm-applet &
 
