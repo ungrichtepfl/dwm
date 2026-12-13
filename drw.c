@@ -177,6 +177,10 @@ drw_clr_create(Drw *drw, Clr *dest, const char *clrname)
 	if (!XftColorAllocName(drw->dpy, DefaultVisual(drw->dpy, drw->screen),
 		    DefaultColormap(drw->dpy, drw->screen), clrname, dest))
 		die("error, cannot allocate color '%s'", clrname);
+
+	/* Windows with a 32-bit visual read the top byte as alpha; without this
+	 * their border is transparent when a compositor runs. */
+	dest->pixel |= 0xffU << 24;
 }
 
 /* Create color schemes. */
